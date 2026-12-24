@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cypkarfsbv6l6"]
+
+[ext_resource type="Script" uid="uid://b7qk57jrojnrd" path="res://scenes/player.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dqgajrtkxwp30" path="res://scenes/test_marker.gd" id="2_0wfyh"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o5qli"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
+size = Vector3(6, 0.2, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+size = Vector3(0.2, 5, 100)
+
+[sub_resource type="Environment" id="Environment_o5qli"]
+background_mode = 1
+background_color = Color(0.03137255, 0.03137255, 0.09019608, 1)
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_sugp2"]
+size = Vector3(0.06, 0.025, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyhfs"]
+emission_enabled = true
+emission = Color(0.06666667, 0.4, 0.73333335, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
+size = Vector3(6, 5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tbgi4"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
+emission_enabled = true
+emission = Color(0.08627451, 0.54509807, 1, 1)
+emission_energy_multiplier = 3.0
+
+[node name="Node3D" type="Node3D" unique_id=368070920]
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=365957186]
+script = ExtResource("1_o5qli")
+
+[node name="head" type="Node3D" parent="player" unique_id=1545065905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="player/head" unique_id=1447138782]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=715314207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0914254, 0)
+shape = SubResource("CapsuleShape3D_o5qli")
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1297685926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48.276287)
+mesh = SubResource("BoxMesh_o5qli")
+
+[node name="floor2" type="MeshInstance3D" parent="." unique_id=287821969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4088001, -48.276287)
+mesh = SubResource("BoxMesh_o5qli")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=786106706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7793593, 0, -47.98233)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=534598806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.850101, 0, -47.98233)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=187386417]
+environment = SubResource("Environment_o5qli")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=519106070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3888102, 0.10835719, -48.03926)
+mesh = SubResource("BoxMesh_sugp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_jyhfs")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=316177500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.047070503, 0.10835719, -48.03926)
+mesh = SubResource("BoxMesh_sugp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_jyhfs")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=213792673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.322054, 0.10835719, -48.03926)
+mesh = SubResource("BoxMesh_sugp2")
+surface_material_override/0 = SubResource("StandardMaterial3D_jyhfs")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1932043048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.186, -90)
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="test_marker" type="MeshInstance3D" parent="." unique_id=1333162124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.648, -15)
+mesh = SubResource("BoxMesh_tbgi4")
+surface_material_override/0 = SubResource("StandardMaterial3D_o5qli")
+script = ExtResource("2_0wfyh")
