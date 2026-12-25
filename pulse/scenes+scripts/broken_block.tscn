@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cx1fg8rg3jh7y"]
+
+[ext_resource type="Script" uid="uid://dfu1c2ky1vgyf" path="res://node_3d.gd" id="1_7cud7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j0px4"]
+size = Vector3(0.3, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_my0fy"]
+emission_enabled = true
+emission = Color(0.08627451, 0.54509807, 1, 1)
+emission_energy_multiplier = 2.0
+
+[node name="Node3D" type="Node3D" unique_id=613649317]
+script = ExtResource("1_7cud7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1870532360]
+transform = Transform3D(0.9654635, -0.26053822, 0, 0.26053822, 0.9654635, 0, 0, 0, 1, -0.42159492, 0, 0)
+mesh = SubResource("BoxMesh_j0px4")
+surface_material_override/0 = SubResource("StandardMaterial3D_my0fy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=678743524]
+transform = Transform3D(0.9718708, 0.23551527, 0, -0.23551527, 0.9718708, 0, 0, 0, 1, 0.13721937, 0, 0)
+mesh = SubResource("BoxMesh_j0px4")
+surface_material_override/0 = SubResource("StandardMaterial3D_my0fy")

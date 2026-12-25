@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cdv7imoeuslyp"]
+
+[ext_resource type="Script" uid="uid://lk0phmpjioa4" path="res://scenes+scripts/block.gd" id="1_8r6n6"]
+[ext_resource type="PackedScene" uid="uid://cx1fg8rg3jh7y" path="res://scenes+scripts/broken_block.tscn" id="2_cgrg5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3gtdk"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cgrg5"]
+emission_enabled = true
+emission = Color(0.08627451, 0.54509807, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8r6n6"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="block" type="Area3D" unique_id=762705444]
+script = ExtResource("1_8r6n6")
+broken_block_scene = ExtResource("2_cgrg5")
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=1378896327]
+mesh = SubResource("BoxMesh_3gtdk")
+surface_material_override/0 = SubResource("StandardMaterial3D_cgrg5")
+
+[node name="collision" type="CollisionShape3D" parent="." unique_id=48056452]
+shape = SubResource("BoxShape3D_8r6n6")

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dtqybkseaxu7e"]
+
+[ext_resource type="Script" uid="uid://dnd2noomqr8in" path="res://scenes+scripts/main_menu.gd" id="1_l6cm7"]
+
+[node name="Control" type="Control" unique_id=1498827853]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=228553449]
+modulate = Color(0.011764706, 0, 0.11764706, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=1215597977]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.5
+offset_top = -110.5
+offset_right = 135.5
+offset_bottom = 110.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="UI" unique_id=399857538]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "PULSE"
+
+[node name="song name" type="Label" parent="UI" unique_id=18692361]
+layout_mode = 2
+text = "NO SONG SELECTED"
+
+[node name="importbutton" type="Button" parent="UI" unique_id=1422284076]
+layout_mode = 2
+text = "IMPORT SONG
+(MP3, WAV OR OGG)"
+
+[node name="playbutton" type="Button" parent="UI" unique_id=10752702]
+layout_mode = 2
+text = "PLAY"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1840209359]
+title = "Open a File"
+file_mode = 0
+access = 2
+use_native_dialog = true
+
+[node name="AnalysisPlayer" type="AudioStreamPlayer" parent="." unique_id=1590158565]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dgg8da40bh3cb"]
+
+[ext_resource type="Script" uid="uid://bfp4jprhdvpx1" path="res://obstacle.gd" id="1_7ukg5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_drdry"]
+size = Vector3(2, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ukg5"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.8117647, 0.9647059, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cjuko"]
+size = Vector3(2, 0.5, 0.5)
+
+[node name="Node3D" type="Area3D" unique_id=1165286322]
+script = ExtResource("1_7ukg5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1897501359]
+transform = Transform3D(1, 0, 0, 0, 1.5248386, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_drdry")
+surface_material_override/0 = SubResource("StandardMaterial3D_7ukg5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1301563664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_cjuko")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
